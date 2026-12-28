@@ -1,0 +1,17 @@
+name: Video olustur
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx remotion render index.jsx Kend out/kend.mp4 --gl=swangle --concurrency=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kend-video
+          path: out/kend.mp4
